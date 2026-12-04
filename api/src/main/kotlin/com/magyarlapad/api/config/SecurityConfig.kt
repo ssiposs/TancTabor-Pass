@@ -1,5 +1,6 @@
 package com.magyarlapad.api.config
 
+import jakarta.servlet.DispatcherType
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -25,6 +26,8 @@ class SecurityConfig(
             .cors { it.configurationSource(corsConfigurationSource()) }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests {
+                it.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                it.requestMatchers("/error").permitAll()
                 it.requestMatchers("/api/tancpass/**").permitAll()
                 it.requestMatchers("/swagger-ui/**", "/swagger", "/api-docs/**", "/v3/api-docs/**").permitAll()
                 it.anyRequest().denyAll()
