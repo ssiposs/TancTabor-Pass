@@ -5,7 +5,7 @@ Titkosított tábori jelentkezés és offline ellenőrizhető QR-belépő rendsz
 ## Kriptográfiai megoldások
 
 - **ChaCha20-Poly1305 (AEAD + AAD):** mezőszintű titkosítás és integritásvédelem.
-- **X25519 (ECDH) + HKDF-SHA256:** hibrid rekordkulcs-csomagolás efemer kulcspárral.
+- **X25519 (ECDH) + HKDF-SHA256:** hibrid rekordkulcs-csomagolás kulcspárral.
 - **Ed25519:** digitálisan aláírt, személyes adat nélküli QR-belépő offline böngészős ellenőrzéssel (`tweetnacl`).
 - **Argon2id:** szervezői jelszó-hitelesítés és a privát kulcs védelme két független sóval.
 
