@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tancpassdb
+      POSTGRES_USER: tancpass
+      POSTGRES_PASSWORD: tancpass123
+    ports:
+      - "5432:5432"
+    volumes:
+      - tancpass_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tancpass -d tancpassdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tancpassdb
+      SPRING_DATASOURCE_USERNAME: tancpass
+      SPRING_DATASOURCE_PASSWORD: tancpass123
+      TANCPASS_ORGANIZER_PASSWORD: ${TANCPASS_ORGANIZER_PASSWORD:-TaborTitok2027!}
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./web
+      args:
+        INTERNAL_API_URL: http://api:8080
+    depends_on:
+      - api
+    environment:
+      INTERNAL_API_URL: http://api:8080
+    ports:
+      - "3000:3000"
+
+volumes:
+  tancpass_pgdata:

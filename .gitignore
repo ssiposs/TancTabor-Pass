@@ -1,0 +1,22 @@
+# OS & IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Backend (Gradle / Kotlin)
+api/build/
+api/.gradle/
+api/out/
+
+# Frontend (Next.js / Node)
+web/node_modules/
+web/.next/
+web/out/
+web/coverage/
+web/next-env.d.ts
